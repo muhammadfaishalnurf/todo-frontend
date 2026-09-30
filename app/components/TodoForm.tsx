@@ -22,22 +22,24 @@ export default function TodoForm({ onAddTodo }: TodoFormProps) {
   return (
     <div className="mb-6 bg-gray-50 p-4 rounded-md border border-gray-100">
       <form onSubmit={handleSubmit} className="flex gap-2">
-        <input
+        <Input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Tambahkan tugas baru..."
-          className="flex-1 text-gray-800 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 bg-white"
           variantSize="md"
+          className="flex-1"
+          inputClassName="text-gray-800 border-gray-300 bg-white focus:outline-none focus:ring-blue-500"
         />
-        <button
+        <Button
           type="submit"
           disabled={!title.trim()}
           variant="default"
-          className="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          size="md"
+          className="font-medium"
         >
           Tambah
-        </button>
+        </Button>
       </form>
     </div>
   );
